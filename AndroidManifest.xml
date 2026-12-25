@@ -1,0 +1,37 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="dev.z0.flip" android:versionCode="6" android:versionName="1.3.0">
+    <uses-sdk android:minSdkVersion="31" android:targetSdkVersion="35"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"/>
+    <queries>
+        <intent><action android:name="android.intent.action.TTS_SERVICE"/></intent>
+    </queries>
+    <application android:label="Flip" android:icon="@drawable/icon" android:theme="@style/Theme" android:allowBackup="false">
+        <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTop">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <service android:name=".Announcer" android:exported="false" android:foregroundServiceType="mediaPlayback"/>
+        <receiver android:name=".CoinWidget" android:exported="false" android:label="Flip coin">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget"/>
+        </receiver>
+        <receiver android:name=".CoinWidget$Mini" android:exported="false" android:label="Quick flip">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/mini"/>
+        </receiver>
+        <receiver android:name=".CoinWidget$Roll" android:exported="false" android:label="Roll 1–3">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/roll"/>
+        </receiver>
+        <receiver android:name=".CoinWidget$Pair" android:exported="false" android:label="Flip or roll">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/pair"/>
+        </receiver>
+        <receiver android:name=".CoinWidget$Dice" android:exported="false" android:label="Dice picker">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/dice"/>
+        </receiver>
+    </application>
+</manifest>

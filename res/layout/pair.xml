@@ -1,0 +1,23 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/tile" android:backgroundTint="@color/tile" android:gravity="center" android:padding="6dp" android:orientation="horizontal">
+    <LinearLayout android:id="@+id/flip_action" android:layout_width="0dp" android:layout_weight="1"
+        android:layout_height="match_parent" android:gravity="center" android:contentDescription="Flip coin">
+        <ImageView android:id="@+id/coin" android:layout_width="32dp" android:layout_height="32dp"
+            android:tint="@color/widget_accent" android:src="@drawable/widget_sun" android:importantForAccessibility="no"/>
+        <TextView android:id="@+id/widget_label" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="Flip" android:layout_marginStart="7dp" android:textSize="16sp"
+            android:fontFamily="sans-serif-medium" android:textColor="@color/tile_ink"
+            android:importantForAccessibility="no"/>
+    </LinearLayout>
+    <TextView android:id="@+id/divider" android:layout_width="1dp" android:layout_height="38dp" android:background="#38FFFFFF" android:importantForAccessibility="no"/>
+    <LinearLayout android:id="@+id/roll_action" android:layout_width="0dp" android:layout_weight="1"
+        android:layout_height="match_parent" android:gravity="center" android:contentDescription="Roll 1–3">
+        <ImageView android:id="@+id/roll_icon" android:layout_width="32dp" android:layout_height="32dp"
+            android:tint="@color/widget_accent" android:src="@drawable/widget_die" android:importantForAccessibility="no"/>
+        <TextView android:id="@+id/roll_label" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:text="1–3" android:layout_marginStart="7dp" android:textSize="16sp"
+            android:fontFamily="sans-serif-medium" android:textColor="@color/tile_ink"
+            android:importantForAccessibility="no"/>
+    </LinearLayout>
+</LinearLayout>
